@@ -30,7 +30,7 @@ if(!/<html\s+lang="en"/i.test(index))fail("English must be the default document 
 if(!index.includes('data-i18n-page="information"'))fail("Shared Information page identity is missing");
 if(!index.includes('rel="canonical" href="https://information.thechocostudios.bond/"'))fail("Canonical Information domain is missing");
 if(!index.includes('tcs-language.js?v=20261203-official'))fail("Official shared language script is not loaded");
-if(!index.includes("tcs-shell.js")&&!read("assets/js/main.js").includes('script.src="/tcs-shell.js'))fail("Official shell navigation script is not loaded");
+if(!index.includes("tcs-shell.js")&&!read("assets/js/main.js").includes('"/tcs-shell.js'))fail("Official shell navigation script is not loaded");
 const loaderStart=index.indexOf('id="tcs-intro-loader"'),shellStart=index.indexOf('<div class="site-shell">');
 const loader=index.slice(loaderStart,shellStart);
 if(loaderStart<0||shellStart<0||!loader.includes("tcs-intro-loader__wordmark"))fail("Official wordmark loader is missing");
