@@ -20,6 +20,11 @@ if(!failures.length)pass(required.length+" required files exist");
 
 const index=read("index.html");
 const componentPaths=required.filter(path=>path.startsWith("components/"));
+const mainScript=read("assets/js/main.js");
+const expectedPanels=["home","overview","about","work","ecosystem","opensource","technology","trust","updates","contact"];
+for(const panel of expectedPanels)if(!index.includes('data-panel="'+panel+'"'))fail("Inline page panel is missing: "+panel);
+if(mainScript.includes("data-component")||mainScript.includes("Component mount not found")||/fetch\\(["']\\/components\\//.test(mainScript))fail("Main script must not fetch legacy component fragments when the page markup is inline");
+if(!mainScript.includes("initPanelNavigation()"))fail("Panel navigation must initialize from the inline page markup");
 const content=index+"\n"+componentPaths.map(read).join("\n");
 if(!/<html\s+lang="en"/i.test(index))fail("English must be the default document language");
 if(!index.includes('data-i18n-page="information"'))fail("Shared Information page identity is missing");
