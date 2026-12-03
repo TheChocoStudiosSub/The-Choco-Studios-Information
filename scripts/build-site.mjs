@@ -8,7 +8,6 @@ const files = [
   "404.html",
   "robots.txt",
   "sitemap.xml",
-  "vercel.json",
   "tcs-language.js",
   "tcs-shell.js",
   "tcs-community-widget.js",
@@ -42,13 +41,12 @@ for (const directory of directories) {
   cpSync(path.join(root, directory), path.join(output, directory), { recursive: true });
 }
 
-const requiredOutput = files.filter(file => file !== "vercel.json")
-  .concat([
-    "components/header.html","components/hero.html","components/overview.html",
-    "components/about.html","components/projects.html","components/products.html",
-    "components/opensource.html","components/technology.html","components/safety.html",
-    "components/updates.html","components/contact.html","components/footer.html"
-  ]);
+const requiredOutput = files.concat([
+  "components/header.html","components/hero.html","components/overview.html",
+  "components/about.html","components/projects.html","components/products.html",
+  "components/opensource.html","components/technology.html","components/safety.html",
+  "components/updates.html","components/contact.html","components/footer.html"
+]);
 const missing = requiredOutput.filter(file => !existsSync(path.join(output, file)));
 if (missing.length) {
   rmSync(output, { recursive: true, force: true });
@@ -61,7 +59,7 @@ if (!html.includes('class="tcs-intro-loader__wordmark"') ||
   rmSync(output, { recursive: true, force: true });
   throw new Error("The Official wordmark-only loader is not configured correctly.");
 }
-for (const forbidden of ["netlify.toml","_headers","_redirects","products","node_modules","scripts"]) {
+for (const forbidden of ["_headers","_redirects","products","node_modules","scripts","vercel.json"]) {
   if (existsSync(path.join(output, forbidden))) {
     rmSync(output, { recursive: true, force: true });
     throw new Error("Inactive or internal file leaked into production: " + forbidden);
@@ -73,4 +71,4 @@ if (config.buildCommand !== "npm run build" || config.outputDirectory !== "dist"
 }
 console.log("BUILD PASSED: Vercel static output assembled in dist/.");
 console.log("Included: official TCS interface, bilingual Information Center, community, analytics, diagnostics, and current content.");
-console.log("Excluded: retired product pages, Netlify configuration, and unused legacy visual systems.");
+console.log("Excluded: retired product pages and unused legacy visual systems.");
