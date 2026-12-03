@@ -16,7 +16,7 @@
   if (document.getElementById("tcs-community-widget")) return;
 
   const palettes = {
-    tcs: { bg: "#eee6d8", panel: "#fbfaf6", text: "#302921", muted: "#75695d", accent: "#925a42", accentText: "#fffaf6", border: "rgba(146,90,66,.22)" },
+    tcs: { bg: "#11100e", panel: "#191713", text: "#f4eee4", muted: "#aaa08f", accent: "#d8bd8d", accentText: "#17130d", border: "rgba(216,189,141,.22)" },
     helpcenter: { bg: "#11100e", panel: "#191713", text: "#f4eee4", muted: "#aaa08f", accent: "#d8bd8d", accentText: "#17130d", border: "rgba(216,189,141,.22)" },
     sheeblink: { bg: "#fffaf7", panel: "#fffdfb", text: "#332824", muted: "#856f68", accent: "#c28e91", accentText: "#fff", border: "#ead8d2" },
     vornika: { bg: "#111018", panel: "#1a1825", text: "#f4f0ff", muted: "#aaa4ba", accent: "#b9a3ff", accentText: "#171323", border: "rgba(185,163,255,.25)" },
@@ -54,39 +54,38 @@
     "#tcs-community-widget .tcsc-panel-description{margin:4px 0 0;color:var(--tcsc-muted);font-size:11px;line-height:1.55;}",
     "#tcs-community-widget .tcsc-close{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid var(--tcsc-border);border-radius:50%;background:transparent;color:var(--tcsc-text);font-size:19px;line-height:1;cursor:pointer;}",
     "#tcs-community-widget .tcsc-group{margin-top:14px;}",
-    "#tcs-community-widget .tcsc-group-title{margin:0 0 8px;color:var(--tcsc-muted);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;}",
+    "#tcs-community-widget .tcsc-group-title{margin:0 0 8px;color:var(--tcsc-text);font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;}",
     "#tcs-community-widget .tcsc-list{display:grid;gap:7px;}",
-    "#tcs-community-widget .tcsc-link{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;align-items:center;gap:10px;min-height:51px;padding:8px 10px;border:1px solid var(--tcsc-border);border-radius:12px;background:var(--tcsc-bg);color:var(--tcsc-text);text-decoration:none;transition:border-color .18s ease,transform .18s ease,background .18s ease;}",
+    "#tcs-community-widget .tcsc-link{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:10px;min-height:51px;padding:8px 10px;border:1px solid var(--tcsc-border);border-radius:12px;background:var(--tcsc-bg);color:var(--tcsc-text);text-decoration:none;transition:border-color .18s ease,transform .18s ease,background .18s ease;}",
     "#tcs-community-widget .tcsc-link:hover{transform:translateY(-1px);border-color:var(--tcsc-accent);background:var(--tcsc-panel);}",
-    "#tcs-community-widget .tcsc-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--tcsc-accent);color:var(--tcsc-accentText);font-size:10px;font-weight:900;letter-spacing:-.03em;}",
+    "#tcs-community-widget .tcsc-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--tcsc-accent);color:var(--tcsc-accentText);font-size:10px;font-weight:900;letter-spacing:-.03em;}","#tcs-community-widget .tcsc-mark-image{display:block;width:36px;height:36px;border:1px solid var(--tcsc-border);border-radius:50%;background:var(--tcsc-panel);object-fit:cover;}",
     "#tcs-community-widget .tcsc-link-copy{display:grid;gap:2px;min-width:0;}",
     "#tcs-community-widget .tcsc-link-copy strong{overflow-wrap:anywhere;color:var(--tcsc-text);font-size:12px;font-weight:800;line-height:1.3;}",
     "#tcs-community-widget .tcsc-link-copy small{color:var(--tcsc-muted);font-size:10px;line-height:1.3;}",
-    "#tcs-community-widget .tcsc-arrow{color:var(--tcsc-muted);font-size:14px;}",
     "@media(max-width:520px){#tcs-community-widget{right:12px;bottom:12px;}#tcs-community-widget[data-theme='helpcenter']{left:12px;right:auto;}#tcs-community-widget .tcsc-trigger{min-height:46px;padding:0 13px;}#tcs-community-widget .tcsc-panel{width:calc(100vw - 24px);max-height:70vh;padding:14px;}}",
     "@media(prefers-reduced-motion:reduce){#tcs-community-widget .tcsc-trigger,#tcs-community-widget .tcsc-link{transition:none;}}"
   ].join("\n");
   document.head.appendChild(style);
 
-  root.innerHTML = "<button class='tcsc-trigger' type='button' aria-expanded='false' aria-controls='tcsc-community-panel'><span class='tcsc-trigger-icon' aria-hidden='true'>↗</span><span>Komunitas TCS</span><span class='tcsc-chevron' aria-hidden='true'>⌃</span></button><section class='tcsc-panel' id='tcsc-community-panel' role='dialog' aria-label='Komunitas TCS' hidden><div class='tcsc-panel-head'><div><h2 class='tcsc-panel-title'>Terhubung dengan komunitas</h2><p class='tcsc-panel-description'>Pilih saluran WhatsApp atau grup Facebook.</p></div><button class='tcsc-close' type='button' aria-label='Tutup panel komunitas'>×</button></div><div class='tcsc-groups'></div></section>";
+  root.innerHTML = "<button class='tcsc-trigger' type='button' aria-expanded='false' aria-controls='tcsc-community-panel'><span class='tcsc-trigger-icon' aria-hidden='true'></span><span data-i18n='community.trigger'>TCS Community</span><span class='tcsc-chevron' aria-hidden='true'>+</span></button><section class='tcsc-panel' id='tcsc-community-panel' role='dialog' aria-label='TCS Community' data-i18n-aria-label='community.trigger' hidden><div class='tcsc-panel-head'><div><h2 class='tcsc-panel-title' data-i18n='community.title'>Connect with the community</h2><p class='tcsc-panel-description' data-i18n='community.description'>Choose a WhatsApp channel or Facebook group.</p></div><button class='tcsc-close' type='button' aria-label='Close community panel' data-i18n-aria-label='community.close'>×</button></div><div class='tcsc-groups'></div></section>";
 
   const whatsapp = [
-    { name: "Arabia", url: "https://whatsapp.com/channel/0029VbEInjlJENxvx8QAow1V", type: "Saluran WhatsApp" },
-    { name: "Global", url: "https://whatsapp.com/channel/0029VbANzQeDzgT6qV5P2623", type: "Saluran WhatsApp" },
-    { name: "Amerika Latin", url: "https://whatsapp.com/channel/0029Vb9bJwx3QxRsTGxwgR0L", type: "Saluran WhatsApp" },
-    { name: "Saluran resmi TCS", url: "https://whatsapp.com/channel/0029VbDj294CRs1s4uu2ZI3T", type: "Saluran WhatsApp" }
+    { name: "Arabia", url: "https://whatsapp.com/channel/0029VbEInjlJENxvx8QAow1V", image: "https://thechocostudios.bond/assets/community/whatsapp-arabia.jpg", imageAlt: "Logo saluran WhatsApp Arabia", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
+    { name: "Global", url: "https://whatsapp.com/channel/0029VbANzQeDzgT6qV5P2623", image: "https://thechocostudios.bond/assets/community/whatsapp-global.jpg", imageAlt: "Logo saluran WhatsApp Global", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
+    { name: "Latin America", url: "https://whatsapp.com/channel/0029Vb9bJwx3QxRsTGxwgR0L", image: "https://thechocostudios.bond/assets/community/whatsapp-amerika-latin.jpg", imageAlt: "Logo saluran WhatsApp Latin America", type: "WhatsApp Channel", typeKey: "community.whatsappType" },
+    { name: "Saluran resmi TCS", url: "https://whatsapp.com/channel/0029VbDj294CRs1s4uu2ZI3T", image: "https://thechocostudios.bond/assets/community/whatsapp-officials.jpg", imageAlt: "Logo saluran resmi WhatsApp TCS", type: "WhatsApp Channel", typeKey: "community.whatsappType" }
   ];
   const facebook = [
-    { name: "The Choco Studios Sharing", url: "https://www.facebook.com/share/g/1GB8ivQdzy/", type: "Grup Facebook" },
-    { name: "UMKM Bersatu Promosi Jual Beli", url: "https://www.facebook.com/share/g/19uLqnUvyk/", type: "Grup Facebook" }
+    { name: "The Choco Studios Sharing", url: "https://www.facebook.com/share/g/1GB8ivQdzy/", type: "Facebook Group", typeKey: "community.facebookType" },
+    { name: "UMKM Bersatu Promosi Jual Beli", url: "https://www.facebook.com/share/g/19uLqnUvyk/", type: "Facebook Group", typeKey: "community.facebookType" }
   ];
 
-  function addGroup(title, entries, mark) {
+  function addGroup(title, entries, mark, titleKey) {
     const group = document.createElement("section");
     group.className = "tcsc-group";
     const heading = document.createElement("h3");
     heading.className = "tcsc-group-title";
-    heading.textContent = title;
+    heading.textContent = title;heading.dataset.i18n = titleKey;
     const list = document.createElement("div");
     list.className = "tcsc-list";
 
@@ -98,25 +97,29 @@
       link.rel = "noopener noreferrer";
       link.setAttribute("aria-label", entry.name + " — " + entry.type + ", buka di tab baru");
 
-      const badge = document.createElement("span");
-      badge.className = "tcsc-mark";
-      badge.setAttribute("aria-hidden", "true");
-      badge.textContent = mark;
+      const badge = entry.image ? document.createElement("img") : document.createElement("span");
+      badge.className = entry.image ? "tcsc-mark tcsc-mark-image" : "tcsc-mark";
+      if (entry.image) {
+        badge.src = entry.image;
+        badge.alt = entry.imageAlt || (entry.name + " WhatsApp channel logo");
+        badge.width = 36;
+        badge.height = 36;
+        badge.loading = "lazy";
+        badge.decoding = "async";
+      } else {
+        badge.setAttribute("aria-hidden", "true");
+        badge.textContent = mark;
+      }
 
       const copy = document.createElement("span");
       copy.className = "tcsc-link-copy";
       const name = document.createElement("strong");
       name.textContent = entry.name;
       const kind = document.createElement("small");
-      kind.textContent = entry.type;
+      kind.textContent = entry.type;kind.dataset.i18n = entry.typeKey;
       copy.append(name, kind);
 
-      const arrow = document.createElement("span");
-      arrow.className = "tcsc-arrow";
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗";
-
-      link.append(badge, copy, arrow);
+      link.append(badge, copy);
       list.appendChild(link);
     });
 
@@ -124,8 +127,8 @@
     root.querySelector(".tcsc-groups").appendChild(group);
   }
 
-  addGroup("Saluran WhatsApp", whatsapp, "WA");
-  addGroup("Grup Facebook", facebook, "f");
+  addGroup("WhatsApp channels", whatsapp, "WA", "community.whatsapp");
+  addGroup("Facebook groups", facebook, "f", "community.facebook");
   document.body.appendChild(root);
 
   const trigger = root.querySelector(".tcsc-trigger");
@@ -135,7 +138,7 @@
   function setOpen(open, returnFocus) {
     panel.hidden = !open;
     trigger.setAttribute("aria-expanded", String(open));
-    trigger.querySelector(".tcsc-chevron").textContent = open ? "⌄" : "⌃";
+    trigger.querySelector(".tcsc-chevron").textContent = open ? "−" : "+";
     if (open) {
       closeButton.focus({ preventScroll: true });
     } else if (returnFocus) {

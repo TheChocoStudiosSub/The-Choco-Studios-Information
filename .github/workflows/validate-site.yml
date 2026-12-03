@@ -1,4 +1,4 @@
-name: Validate TCS information site
+name: Validate TCS Information Center
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   validate:
-    name: Check site structure and JavaScript
+    name: Validate static Information Center
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,7 +20,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run static integrity checks
+      - name: Validate content, UI, and scripts
         run: npm run validate
-      - name: Assemble clean Netlify production bundle
+      - name: Build Vercel production output
         run: npm run build

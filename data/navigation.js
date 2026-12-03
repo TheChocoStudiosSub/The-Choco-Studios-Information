@@ -1,7 +1,3 @@
-export const navigation = [
-  { label:"Open-source", href:"#projects", group:"primary" },
-  { label:"Tentang", href:"#about", group:"primary" },
-  { label:"Ekosistem", href:"#products", group:"primary" },
-  { label:"Bergabung", href:"https://the-choco-studios-officials.vercel.app/bergabung/", group:"primary" },
-  { label:"Kontak", href:"#contact", group:"primary" }
+export const navigation=[
+{label:"Home",href:"#home"},{label:"Overview",href:"#overview"},{label:"About TCS",href:"#about"},{label:"Work",href:"#work"},{label:"Ecosystem",href:"#ecosystem"},{label:"Open-source",href:"#opensource"},{label:"Technology",href:"#technology"},{label:"Trust & safety",href:"#trust"},{label:"Updates",href:"#updates"},{label:"Contact",href:"#contact"}
 ];

@@ -1,2 +1,1 @@
-/dist/
-/.netlify/
+node_modules/\ndist/\n.vercel/\n*.log\n.DS_Store\ndeploy-bundle.tmp.json\n

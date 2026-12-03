@@ -1,55 +1,42 @@
-# The Choco Studios Information
+# The Choco Studios Information Center
 
-Pusat informasi publik The Choco Studios (TCS), diselaraskan dengan arah open-source dan ekosistem multisektor terbaru.
+The public Information Center for The Choco Studios (TCS).
 
-## Identitas TCS
+## Current identity
 
-The Choco Studios (TCS) adalah studio kreatif independen multisektor yang didirikan, dimiliki, dan dikelola secara mandiri oleh Hasby Prasetya Saprudin. TCS bukan kolektif yang menaungi seluruh kreator independen, bukan marketplace, dan bukan platform umum untuk memamerkan karya pihak lain.
+The Choco Studios is an independent, founder-led digital studio based in Indonesia. Its work includes websites, software, digital products, and selected open-source projects. The studio is founded, owned, and independently managed by Hasby Prasetya Saprudin.
 
-Fokus utama TCS adalah open-source, pengembangan teknologi, dokumentasi, pemeliharaan proyek, dan kolaborasi terstruktur. Aplikasi tetap dapat dikembangkan, tetapi produksi aplikasi bukan lagi pusat utama strategi.
+The Choco Studios is an independent brand and studio, not a separately incorporated company or separate legal entity. Independent brands connected to the TCS ecosystem retain their own identity and scope.
 
-Sheeblink adalah inisiatif handmade yang telah diintegrasikan ke dalam ekosistem TCS sebagai perluasan aktivitas ke bidang non-teknologi, dengan tetap menjaga identitas kreatifnya. Eji Design menambah bidang desain grafis melalui kolaborasi dengan brand yang tetap memiliki identitas dan kanal pemesanan sendiri. TCS Gaming Store menjadi kanal toko digital untuk top up game, voucher digital, dan layanan PPOB. Proyek awal TCS yang dahulu bernama Chocobot Guardian kini bernama TCS LinkGuard.
+## Public pages
 
-## Komponen utama
+- Official website: https://thechocostudios.bond/
+- About TCS: https://thechocostudios.bond/about/the-choco-studios/
+- Founder profile: https://thechocostudios.bond/about/hasby-prasetya-saprudin/
+- Information Center: https://information.thechocostudios.bond/
+- TCS Web Development: https://webdev.thechocostudios.bond/
 
-- TCS LinkGuard: proyek awal TCS, sebelumnya bernama Chocobot Guardian; pemeriksa manual tautan dan kualitas halaman website, berstatus demo fungsional/pra-produksi.
-- Choco AI: asisten AI utama dan representasi digital Choco, diarahkan menjadi asisten virtual serbaguna lintas kebutuhan TCS.
-- Choco AI Help Center / Sara: pusat bantuan TCS dengan Sara sebagai asisten dukungan yang terpisah dari Choco AI.
-- Sheeblink: inisiatif kreatif handmade yang terintegrasi ke dalam ekosistem TCS.
-- TCS Gaming Store: toko digital untuk top up game, voucher digital, dan layanan PPOB.
-- Eji Design: brand desain grafis yang terhubung melalui kolaborasi; layanan mencakup poster, spanduk, feed Instagram, dan undangan digital.
+## Ecosystem
 
-Katalog lama berisi 16 aplikasi tidak lagi menjadi direktori publik. Catatan historis dapat tetap berada di repositori untuk audit, tetapi tidak dipresentasikan sebagai portofolio aktif.
-
-## Kontribusi dan open-source
-
-Kontribusi publik hanya diterima pada repositori yang secara eksplisit ditetapkan terbuka. Lisensi, panduan kontribusi, standar keamanan, dan proses review ditentukan per proyek. Lisensi kode tidak otomatis memberi hak atas merek, logo, identitas visual, atau kewenangan rilis resmi TCS.
-
-Panduan kontribusi: https://the-choco-studios-official.vercel.app/bergabung/
-
-## Hosting
-
-- Situs resmi: https://thechocostudios.bond/
-- Profil pendiri: https://thechocostudios.bond/about/hasby-prasetya-saprudin/
-- Profil Sheeblink: https://thechocostudios.bond/ecosystem/sheeblink/
-- Pusat informasi: https://information.thechocostudios.bond/
-- TCS Gaming Store: https://thechocostudiosgames.areno.id/
+- Sheeblink: https://thechocostudios.bond/ecosystem/sheeblink/
+- Vornika+-: https://thechocostudios.bond/ecosystem/vornika/
 - Eji Design: https://ejidesign.thechocostudios.bond/
-- Help Center: https://choco-ai-help-center.vercel.app/
-- Choco AI: https://choco-ai-independent-seven.vercel.app/
 
-Situs informasi menggunakan HTML, CSS, dan JavaScript modular. Komponen halaman dimuat dari components/; data identitas, navigasi, dan komponen ekosistem disimpan pada data/; skrip build menghasilkan dist/.
+## Development
 
-## Validasi dan build
+The site is a static HTML, CSS, and JavaScript application. Shared TCS typography, paper styling, navigation, language preference, and community widget are sourced from the current TCS Official project.
 
-Gunakan Node.js 20 atau lebih baru:
+The language control uses the shared `tcs-language-v2` browser preference, so English/Indonesian selection stays consistent with the TCS Official site.
 
-    npm run validate
-    npm run build
+Use Node.js 22 or newer:
 
-Setelah build, periksa halaman utama, seluruh komponen, tautan, pencarian navigasi, tampilan responsif, metadata, sitemap, dan hasil deployment.
+```sh
+npm run validate
+npm run build
+```
 
-## Kontak
+## Deployment
 
-thechocostudios@gmail.com
-https://www.linkedin.com/in/hasby-prasetya-tcs/
+The production site is hosted on Vercel and connected to this repository's `main` branch. Vercel builds the site with `npm run build` and publishes `dist/`.
+
+Inactive Netlify configuration is not used.
