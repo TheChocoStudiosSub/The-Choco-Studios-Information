@@ -8,7 +8,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://thechocostudios.bond; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://tcs-choco-ai.vercel.app https://choco-ai-independent-seven.vercel.app; upgrade-insecure-requests"
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://thechocostudios.bond; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://tcs-choco-ai.vercel.app https://choco-ai-independent-seven.vercel.app https://jzatbvxpclwbkjflkyan.supabase.co; upgrade-insecure-requests"
         },
         {
           "key": "X-Content-Type-Options",
@@ -72,5 +72,9 @@
       "destination": "https://information.thechocostudios.bond/",
       "permanent": true
     }
-  ]
+  ],
+  "proxy": {
+    "entrypoint": "proxy.js",
+    "matcher": "/:path*"
+  }
 }
