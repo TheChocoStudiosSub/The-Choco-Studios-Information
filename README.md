@@ -15,6 +15,8 @@ The Choco Studios is an independent brand and studio, not a separately incorpora
 - Founder profile: https://thechocostudios.bond/about/hasby-prasetya-saprudin/
 - Information Center: https://information.thechocostudios.bond/
 - TCS Web Development: https://webdev.thechocostudios.bond/
+- TCS Insight: https://insight.thechocostudios.bond/
+- TCS Laundry: https://tcslaundry.thechocostudios.bond/
 
 ## Ecosystem
 
